@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apex AI Video Studio — Audio + Visual AI Auto-Editor</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #060913; color: #f8fafc; }
+    .glass { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(51, 65, 85, 0.72); }
+    .nav-active { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; box-shadow: 0 4px 16px rgba(79, 70, 229, 0.35); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen pb-20 md:pb-8">
+  <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-4">
+    <!-- Top Header -->
+    <header class="glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-500 flex items-center justify-center font-extrabold text-lg shadow-lg">
+          ✦
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Apex AI Video Studio</h1>
+          <p class="text-[11px] sm:text-xs text-emerald-400 font-medium">Audio Sun Kar + Clips Dekh Kar AI Khud Topic-Wise Video Banayega</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button data-tab="dashboard" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 transition">📊 Dashboard</button>
+        <button data-tab="studio" class="tab-btn nav-active px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">🎬 AI Studio</button>
+        <button data-tab="timeline" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 transition">🎞️ AI Timeline</button>
+        <button data-tab="settings" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 transition">⚙️ Settings</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span id="apiStatusPill" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-950/80 border border-amber-700/70 text-amber-300 font-semibold">
+          API Key Needed
+        </span>
+      </div>
+    </header>
+
+    <!-- Toast -->
+    <div id="toastBox" class="hidden mb-4 px-4 py-3 rounded-xl text-xs sm:text-sm font-medium border"></div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="glass rounded-2xl p-4">
+          <p class="text-xs text-slate-400">AI Engine</p>
+          <p id="dashModel" class="text-lg font-bold text-white mt-1">gemini-3.8-flash</p>
+          <p class="text-[11px] text-emerald-400 mt-1">Audio + Visual Frame Matching Active</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <p class="text-xs text-slate-400">Videos Created</p>
+          <p id="dashCount" class="text-2xl font-extrabold text-indigo-400 mt-1">0</p>
+          <p class="text-[11px] text-slate-400 mt-1">Is session aur saved history mein</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <p class="text-xs text-slate-400">Current Project</p>
+          <p id="dashCurrentInfo" class="text-sm font-bold text-white mt-1">00:00 Audio • 0 Clips</p>
+          <p class="text-[11px] text-slate-400 mt-1">AI Studio mein files upload karein</p>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5">
+        <h2 class="text-sm font-bold text-white mb-3">Quick-Start Channel Presets</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button data-preset="yt169" class="preset-btn text-left p-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition">
+            <div class="text-sm font-bold text-white">🎥 Apex Curiosity (16:9)</div>
+            <p class="text-xs text-slate-400 mt-1">US Documentary • 720p HD • Smooth Zoom + Dark Vignette</p>
+          </button>
+          <button data-preset="yt1080" class="preset-btn text-left p-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition">
+            <div class="text-sm font-bold text-white">🔥 1080p Full HD (16:9)</div>
+            <p class="text-xs text-slate-400 mt-1">High-Bitrate YouTube • Fade Cuts + Watermark</p>
+          </button>
+          <button data-preset="reels916" class="preset-btn text-left p-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition">
+            <div class="text-sm font-bold text-white">📱 Reels / Shorts (9:16)</div>
+            <p class="text-xs text-slate-400 mt-1">Vertical 720×1280 • Fast Cuts (4 sec) • Facebook/YT</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5">
+        <h2 class="text-sm font-bold text-white mb-2">Recent Activity</h2>
+        <div id="dashHistory" class="text-xs text-slate-400 space-y-2">
+          <p>Abhi tak koi video render nahi hua hai. AI Studio par jaakar apna pehla video banayein.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AI STUDIO -->
+    <section id="tab-studio" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left Input Column -->
+      <div class="lg:col-span-7 space-y-4">
+        <!-- Audio Upload -->
+        <div class="glass rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-xs flex items-center justify-center">1</span>
+              Apna Voiceover Audio Daalein
+            </h2>
+            <span id="audioDurLabel" class="text-xs font-mono text-indigo-300 font-semibold">00:00</span>
+          </div>
+          <label class="block w-full cursor-pointer rounded-xl border border-dashed border-slate-600 hover:border-indigo-500 bg-slate-900/70 p-3.5 text-center transition">
+            <input id="audioInput" type="file" accept="audio/*" class="hidden" />
+            <span id="audioFileName" class="text-xs sm:text-sm text-slate-300 font-medium">
+              🎙 Tap karke Voiceover Audio (.wav / .mp3) select karein
+            </span>
+          </label>
+          <div class="mt-3 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-slate-300">
+              <input id="bgmInput" type="file" accept="audio/*" class="hidden" />
+              🎵 BGM: <strong id="bgmName" class="text-emerald-400">None</strong>
+            </label>
+            <div class="flex items-center gap-2 text-slate-400">
+              <span>BGM Vol</span>
+              <input id="bgmVol" type="range" min="0" max="40" value="12" class="w-20 accent-indigo-500" />
+              <span id="bgmVolLabel" class="w-7 text-right text-slate-200">12%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clips Upload -->
+        <div class="glass rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-xs flex items-center justify-center">2</span>
+              Video Clips &amp; Photos Daalein
+            </h2>
+            <span id="clipCountLabel" class="text-xs text-emerald-400 font-semibold">0 clips</span>
+          </div>
+          <label class="block w-full cursor-pointer rounded-xl border border-dashed border-slate-600 hover:border-emerald-500 bg-slate-900/70 p-3.5 text-center transition">
+            <input id="clipsInput" type="file" accept="video/*,image/*" multiple class="hidden" />
+            <span class="text-xs sm:text-sm text-slate-300 font-medium">
+              🎬 + Multiple Video Clips / Photos select karein (AI khud har clip ko dekh kar sahi topic par set karega)
+            </span>
+          </label>
+          <div id="clipList" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+            <p class="col-span-full text-xs text-slate-500 text-center py-2">Abhi koi clip add nahi hui hai.</p>
+          </div>
+        </div>
+
+        <!-- AI Auto-Director Card -->
+        <div class="glass rounded-2xl p-4 border-indigo-500/40 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-white">✨ Gemini AI Auto-Director (Audio + Video Match)</h3>
+              <p id="aiStatusText" class="text-xs text-slate-400 mt-0.5">
+                AI audio ke har topic ko sunega aur har clip ki photo dekh kar sahi jagah set karega.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button id="aiAnalyzeBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold border border-emerald-700/50 transition">
+                🤖 Sirf AI Match Karein
+              </button>
+              <button id="oneClickBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/25 transition">
+                ⚡ 1-Click AI Video Banayein
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Matched Summary -->
+          <div id="inlineMatchSummary" class="hidden pt-2 border-t border-slate-800 space-y-1.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Right Preview & Export Column -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="glass rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-bold text-white">Live Studio Monitor</h2>
+            <span id="timelineCounter" class="text-xs font-mono text-slate-400">00:00 / 00:00</span>
+          </div>
+
+          <div class="w-full bg-black rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center">
+            <canvas id="previewCanvas" width="1280" height="720" class="w-full max-h-60 object-contain"></canvas>
+          </div>
+
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span id="activeTopicBadge" class="text-indigo-300 font-semibold truncate max-w-[160px]">Topic: —</span>
+            <span id="activeClipBadge" class="text-slate-400 truncate max-w-[160px]">Clip: —</span>
+          </div>
+
+          <div class="mt-2.5">
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 w-0 transition-all duration-150"></div>
+            </div>
+            <p id="renderInfo" class="text-xs text-slate-400 mt-1.5">
+              Audio + Clips daalkar "1-Click AI Video Banayein" dabayein.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 mt-4">
+            <button id="previewBtn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition">
+              ▶ Test Preview
+            </button>
+            <button id="renderBtn" type="button" class="px-3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/30 transition">
+              🎬 Create Final Video
+            </button>
+          </div>
+
+          <button id="stopBtn" type="button" class="hidden w-full mt-2.5 px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold transition">
+            ⏹ Stop &amp; Save Now
+          </button>
+
+          <div id="downloadBox" class="hidden mt-4 p-3 rounded-xl bg-emerald-950/50 border border-emerald-700/60">
+            <p class="text-xs text-emerald-300 font-semibold mb-2">✅ Video taiyar hai! Download karke YouTube par upload karein:</p>
+            <video id="resultVideo" controls class="w-full rounded-lg mb-2 max-h-44 bg-black"></video>
+            <a id="downloadLink" download="Apex_AI_Video.webm" class="block w-full text-center py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition">
+              ⬇ Download Final Video
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AI TIMELINE -->
+    <section id="tab-timeline" class="tab-panel hidden space-y-4">
+      <div class="glass rounded-2xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">AI-Generated Topic Timeline</h2>
+            <p class="text-xs text-slate-400">Har topic ke time ke hisab se matched clips (aap chahein to edit bhi kar sakte hain).</p>
+          </div>
+          <button id="addManualTopicBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">
+            + Topic Add Karein
+          </button>
+        </div>
+        <div id="timelineList" class="space-y-2.5">
+          <p class="text-xs text-slate-500 py-4 text-center">Abhi timeline khali hai. AI Studio mein "Sirf AI Match Karein" ya "1-Click AI Video Banayein" dabayein.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS -->
+    <section id="tab-settings" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-bold text-white">🔑 Gemini API Key &amp; AI Settings</h2>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Google AI Studio API Key (AQ... ya AIza...)</label>
+            <input id="apiKeyInput" type="password" placeholder="AQ.Ab8R... ya AIza..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white" />
+            <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer" class="inline-block mt-1.5 text-[11px] text-indigo-400 hover:underline">
+              Google AI Studio se free API Key banayein ↗
+            </a>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Gemini AI Model</label>
+            <select id="modelSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
+              <option value="gemini-3.8-flash">gemini-3.8-flash (Recommended)</option>
+              <option value="gemini-3.8-flash-lite">gemini-3.8-flash-lite (Fast)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Fallback)</option>
+            </select>
+          </div>
+          <button id="saveSettingsBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+            💾 Settings Save Karein
+          </button>
+        </div>
+
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-bold text-white">🎨 Video &amp; Export Preferences</h2>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block text-slate-400 mb-1">Resolution &amp; Aspect</label>
+              <select id="aspectSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-white">
+                <option value="16:9">16:9 YouTube (720p)</option>
+                <option value="16:9-1080">16:9 YouTube (1080p)</option>
+                <option value="9:16">9:16 Shorts / Reels</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Clip Cut Style</label>
+              <select id="cutSpeedSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-white">
+                <option value="auto" selected>AI Auto-Fit Topic</option>
+                <option value="4">Fast Cut (4 sec)</option>
+                <option value="6">Balanced (6 sec)</option>
+                <option value="8">Calm Doc (8 sec)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Channel Watermark</label>
+            <input id="watermarkInput" type="text" value="Apex Curiosity" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <div class="flex flex-wrap gap-4 pt-2 text-xs text-slate-300">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="zoomToggle" type="checkbox" checked class="accent-indigo-500" />
+              <span>Smooth Zoom</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="vignetteToggle" type="checkbox" checked class="accent-indigo-500" />
+              <span>Dark Vignette</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="fadeToggle" type="checkbox" checked class="accent-indigo-500" />
+              <span>Clip Fade Cut</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-slate-950/95 border-t border-slate-800 px-2 py-2 flex justify-around z-40">
+    <button data-tab="dashboard" class="tab-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300">📊 Home</button>
+    <button data-tab="studio" class="tab-btn nav-active px-3 py-1.5 rounded-lg text-[11px] font-semibold">🎬 Studio</button>
+    <button data-tab="timeline" class="tab-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300">🎞️ Timeline</button>
+    <button data-tab="settings" class="tab-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300">⚙️ Settings</button>
+  </nav>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const toastBox = document.getElementById('toastBox');
+    const apiStatusPill = document.getElementById('apiStatusPill');
+
+    const audioInput = document.getElementById('audioInput');
+    const bgmInput = document.getElementById('bgmInput');
+    const bgmVol = document.getElementById('bgmVol');
+    const bgmVolLabel = document.getElementById('bgmVolLabel');
+    const audioDurLabel = document.getElementById('audioDurLabel');
+    const audioFileName = document.getElementById('audioFileName');
+    const bgmName = document.getElementById('bgmName');
+    const clipsInput = document.getElementById('clipsInput');
+    const clipListEl = document.getElementById('clipList');
+    const clipCountLabel = document.getElementById('clipCountLabel');
+
+    const aiAnalyzeBtn = document.getElementById('aiAnalyzeBtn');
+    const oneClickBtn = document.getElementById('oneClickBtn');
+    const aiStatusText = document.getElementById('aiStatusText');
+    const inlineMatchSummary = document.getElementById('inlineMatchSummary');
+    const timelineList = document.getElementById('timelineList');
+    const addManualTopicBtn = document.getElementById('addManualTopicBtn');
+
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const modelSelect = document.getElementById('modelSelect');
+    const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+    const aspectSelect = document.getElementById('aspectSelect');
+    const cutSpeedSelect = document.getElementById('cutSpeedSelect');
+    const watermarkInput = document.getElementById('watermarkInput');
+    const zoomToggle = document.getElementById('zoomToggle');
+    const vignetteToggle = document.getElementById('vignetteToggle');
+    const fadeToggle = document.getElementById('fadeToggle');
+
+    const previewCanvas = document.getElementById('previewCanvas');
+    const ctx = previewCanvas.getContext('2d');
+    const progressBar = document.getElementById('progressBar');
+    const renderInfo = document.getElementById('renderInfo');
+    const timelineCounter = document.getElementById('timelineCounter');
+    const activeTopicBadge = document.getElementById('activeTopicBadge');
+    const activeClipBadge = document.getElementById('activeClipBadge');
+    const previewBtn = document.getElementById('previewBtn');
+    const renderBtn = document.getElementById('renderBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const downloadBox = document.getElementById('downloadBox');
+    const resultVideo = document.getElementById('resultVideo');
+    const downloadLink = document.getElementById('downloadLink');
+
+    const dashModel = document.getElementById('dashModel');
+    const dashCount = document.getElementById('dashCount');
+    const dashCurrentInfo = document.getElementById('dashCurrentInfo');
+    const dashHistory = document.getElementById('dashHistory');
+
+    let voiceFile = null;
+    let voiceAudio = null;
+    let voiceDuration = 0;
+    let bgmAudio = null;
+    // { id, name, type, url, el, duration, thumbBase64, thumbUrl }
+    let clips = [];
+    let topics = [];
+    let renderCount = 0;
+
+    let isRunning = false;
+    let isRecording = false;
+    let animFrameId = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let wakeLock = null;
+    let audioCtx = null;
+    let voiceSourceNode = null;
+    let bgmSourceNode = null;
+    let bgmGainNode = null;
+    let destNode = null;
+
+    function showToast(msg, isError = false) {
+      toastBox.textContent = msg;
+      toastBox.className = `mb-4 px-4 py-3 rounded-xl text-xs sm:text-sm font-medium border ${
+        isError ? 'bg-rose-950/75 border-rose-700 text-rose-200' : 'bg-indigo-950/75 border-indigo-700 text-indigo-200'
+      }`;
+      toastBox.classList.remove('hidden');
+      setTimeout(() => toastBox.classList.add('hidden'), 6000);
+    }
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function switchTab(tabName) {
+      tabPanels.forEach((p) => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      tabBtns.forEach((b) => {
+        if (b.dataset.tab === tabName) {
+          b.classList.add('nav-active');
+          b.classList.remove('text-slate-300');
+        } else {
+          b.classList.remove('nav-active');
+          b.classList.add('text-slate-300');
+        }
+      });
+    }
+
+    tabBtns.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    function loadSettings() {
+      try {
+        const key = localStorage.getItem('apex_gemini_key') || '';
+        const model = localStorage.getItem('apex_gemini_model') || 'gemini-3.8-flash';
+        const wm = localStorage.getItem('apex_watermark');
+        const cnt = Number(localStorage.getItem('apex_render_count') || '0');
+        apiKeyInput.value = key;
+        modelSelect.value = model;
+        if (wm !== null) watermarkInput.value = wm;
+        renderCount = cnt;
+        dashCount.textContent = String(renderCount);
+        dashModel.textContent = model;
+        updateApiPill(key);
+      } catch (_) {}
+    }
+
+    function isValidKeyFormat(k) {
+      const t = (k || '').trim();
+      return t.startsWith('AQ.') || t.startsWith('AIza') || t.length >= 20;
+    }
+
+    function updateApiPill(key) {
+      if (isValidKeyFormat(key)) {
+        apiStatusPill.textContent = 'AI Ready ✓';
+        apiStatusPill.className = 'text-[11px] px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-700/70 text-emerald-300 font-semibold';
+      } else {
+        apiStatusPill.textContent = 'API Key Needed';
+        apiStatusPill.className = 'text-[11px] px-2.5 py-1 rounded-full bg-amber-950/80 border border-amber-700/70 text-amber-300 font-semibold';
+      }
+    }
+
+    saveSettingsBtn.addEventListener('click', () => {
+      const key = apiKeyInput.value.trim();
+      const model = modelSelect.value;
+      try {
+        localStorage.setItem('apex_gemini_key', key);
+        localStorage.setItem('apex_gemini_model', model);
+        localStorage.setItem('apex_watermark', watermarkInput.value.trim());
+      } catch (_) {}
+      dashModel.textContent = model;
+      updateApiPill(key);
+      if (key && !isValidKeyFormat(key)) {
+        showToast('Dhyan dein: Sahi Google AI Studio API Key (AQ... ya AIza...) paste karein.', true);
+      } else {
+        showToast('Settings save ho gayi! Ab AI Studio mein video banayein.');
+      }
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'yt169') { aspectSelect.value = '16:9'; cutSpeedSelect.value = 'auto'; }
+        else if (p === 'yt1080') { aspectSelect.value = '16:9-1080'; cutSpeedSelect.value = '6'; }
+        else if (p === 'reels916') { aspectSelect.value = '9:16'; cutSpeedSelect.value = '4'; }
+        aspectSelect.dispatchEvent(new Event('change'));
+        switchTab('studio');
+        showToast('Preset apply ho gaya! Ab Audio aur Clips daalein.');
+      });
+    });
+
+    function drawIdleCanvas() {
+      const w = previewCanvas.width;
+      const h = previewCanvas.height;
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#64748b';
+      ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Apex AI Video Studio', w / 2, h / 2 - 12);
+      ctx.font = '20px Inter, sans-serif';
+      ctx.fillStyle = '#475569';
+      ctx.fillText('Audio + Clips daalein • AI khud topic match karke video banayega', w / 2, h / 2 + 26);
+    }
+
+    aspectSelect.addEventListener('change', () => {
+      const v = aspectSelect.value;
+      if (v === '16:9') { previewCanvas.width = 1280; previewCanvas.height = 720; }
+      else if (v === '16:9-1080') { previewCanvas.width = 1920; previewCanvas.height = 1080; }
+      else { previewCanvas.width = 720; previewCanvas.height = 1280; }
+      if (!isRunning) drawIdleCanvas();
+    });
+
+    bgmVol.addEventListener('input', () => {
+      bgmVolLabel.textContent = bgmVol.value + '%';
+      if (bgmGainNode) bgmGainNode.gain.value = Number(bgmVol.value) / 100;
+    });
+
+    function updateDashboardSummary() {
+      dashCurrentInfo.textContent = `${fmtTime(voiceDuration)} Audio • ${clips.length} Clips`;
+    }
+
+    audioInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      voiceFile = file;
+      audioFileName.textContent = file.name;
+      if (voiceAudio) voiceAudio.pause();
+      const url = URL.createObjectURL(file);
+      voiceAudio = new Audio(url);
+      voiceAudio.crossOrigin = 'anonymous';
+      voiceSourceNode = null;
+      voiceAudio.addEventListener('loadedmetadata', () => {
+        voiceDuration = voiceAudio.duration;
+        audioDurLabel.textContent = fmtTime(voiceDuration);
+        timelineCounter.textContent = `00:00 / ${fmtTime(voiceDuration)}`;
+        updateDashboardSummary();
+        renderInfo.textContent = `Audio ready (${fmtTime(voiceDuration)}). Ab Clips daalein aur "1-Click AI Video Banayein" dabayein.`;
+      });
+    });
+
+    bgmInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      bgmName.textContent = file.name.slice(0, 18);
+      const url = URL.createObjectURL(file);
+      bgmAudio = new Audio(url);
+      bgmAudio.loop = true;
+      bgmSourceNode = null;
+    });
+
+    function extractFrameFromMedia(el, isVideo) {
+      return new Promise((resolve) => {
+        const c = document.createElement('canvas');
+        c.width = 160;
+        c.height = 90;
+        const cctx = c.getContext('2d');
+        const capture = () => {
+          try {
+            cctx.drawImage(el, 0, 0, c.width, c.height);
+            const dataUrl = c.toDataURL('image/jpeg', 0.5);
+            resolve({ thumbUrl: dataUrl, thumbBase64: dataUrl.split(',')[1] || '' });
+          } catch (_) {
+            resolve({ thumbUrl: '', thumbBase64: '' });
+          }
+        };
+        if (!isVideo) {
+          capture();
+          return;
+        }
+        const seekTo = Math.min(1.0, (el.duration || 2) * 0.25);
+        const onSeeked = () => {
+          el.removeEventListener('seeked', onSeeked);
+          capture();
+        };
+        el.addEventListener('seeked', onSeeked);
+        try {
+          el.currentTime = seekTo;
+        } catch (_) {
+          capture();
+        }
+        setTimeout(capture, 1200);
+      });
+    }
+
+    clipsInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        const isVideo = file.type.startsWith('video/');
+        const isImg = file.type.startsWith('image/');
+        if (!isVideo && !isImg) continue;
+        const url = URL.createObjectURL(file);
+        const id = 'c_' + Math.random().toString(36).slice(2, 8);
+        if (isVideo) {
+          const vid = document.createElement('video');
+          vid.src = url;
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.preload = 'metadata';
+          await new Promise((res) => {
+            vid.onloadeddata = () => res();
+            vid.onloadedmetadata = () => res();
+            vid.onerror = () => res();
+            setTimeout(res, 2500);
+          });
+          const frame = await extractFrameFromMedia(vid, true);
+          clips.push({
+            id,
+            name: file.name,
+            type: 'video',
+            url,
+            el: vid,
+            duration: vid.duration || 5,
+            thumbUrl: frame.thumbUrl,
+            thumbBase64: frame.thumbBase64
+          });
+        } else {
+          const img = new Image();
+          img.src = url;
+          await new Promise((res) => {
+            img.onload = () => res();
+            img.onerror = () => res();
+          });
+          const frame = await extractFrameFromMedia(img, false);
+          clips.push({
+            id,
+            name: file.name,
+            type: 'image',
+            url,
+            el: img,
+            duration: 5,
+            thumbUrl: frame.thumbUrl,
+            thumbBase64: frame.thumbBase64
+          });
+        }
+      }
+      clipsInput.value = '';
+      renderClipList();
+      updateDashboardSummary();
+    });
+
+    function renderClipList() {
+      clipCountLabel.textContent = `${clips.length} clips`;
+      if (!clips.length) {
+        clipListEl.innerHTML = '<p class="col-span-full text-xs text-slate-500 text-center py-2">Abhi koi clip add nahi hui hai.</p>';
+        return;
+      }
+      clipListEl.innerHTML = '';
+      clips.forEach((c, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-2 text-xs';
+        const thumbHtml = c.thumbUrl
+          ? `<img src="${c.thumbUrl}" alt="" class="w-14 h-9 rounded-lg object-cover shrink-0 bg-black" />`
+          : `<div class="w-14 h-9 rounded-lg bg-slate-800 flex items-center justify-center shrink-0">${c.type === 'video' ? '🎬' : '🖼️'}</div>`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            ${thumbHtml}
+            <div class="min-w-0">
+              <div class="truncate text-slate-200 font-medium">${idx + 1}. ${c.name}</div>
+              <div class="text-[10px] text-slate-500">${c.duration.toFixed(1)}s</div>
+            </div>
+          </div>
+          <button data-del="${c.id}" class="px-2 py-1 rounded-lg bg-rose-950 hover:bg-rose-800 text-rose-300 shrink-0">✕</button>
+        `;
+        clipListEl.appendChild(row);
+      });
+    }
+
+    clipListEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || !btn.dataset.del) return;
+      clips = clips.filter((c) => c.id !== btn.dataset.del);
+      renderClipList();
+      updateDashboardSummary();
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = reader.result || '';
+          const idx = res.indexOf(',');
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function normalizeAudioMime(file) {
+      const t = (file.type || '').toLowerCase();
+      const n = (file.name || '').toLowerCase();
+      if (t === 'audio/x-wav' || t === 'audio/wave' || n.endsWith('.wav')) return 'audio/wav';
+      if (t === 'audio/mpeg' || n.endsWith('.mp3')) return 'audio/mp3';
+      if (n.endsWith('.m4a') || t === 'audio/x-m4a') return 'audio/mp4';
+      if (n.endsWith('.ogg')) return 'audio/ogg';
+      return t || 'audio/wav';
+    }
+
+    function buildSmartFallbackTopics() {
+      const total = voiceDuration || 180;
+      const count = Math.min(Math.max(clips.length, 1), 10);
+      const step = total / count;
+      topics = [];
+      for (let i = 0; i < count; i++) {
+        topics.push({
+          id: 't_' + i,
+          title: clips[i] ? clips[i].name.replace(/\.[^.]+$/, '') : `Topic ${i + 1}`,
+          start: Number((i * step).toFixed(1)),
+          end: Number(((i + 1) * step).toFixed(1)),
+          clipIds: clips[i] ? [clips[i].id] : []
+        });
+      }
+      renderTimelineTab();
+    }
+
+    async function runAiMatching() {
+      if (!voiceFile || !voiceDuration) {
+        showToast('Pehle Step 1 mein apna Voiceover Audio daalein.', true);
+        return false;
+      }
+      if (!clips.length) {
+        showToast('Pehle Step 2 mein Video Clips ya Photos daalein.', true);
+        return false;
+      }
+
+      const apiKey = apiKeyInput.value.trim();
+      if (!isValidKeyFormat(apiKey)) {
+        showToast('Settings mein Google AI Studio ki API Key (AQ... ya AIza...) daalein!', true);
+        switchTab('settings');
+        return false;
+      }
+
+      if (voiceFile.size > 18 * 1024 * 1024) {
+        showToast('Audio file 18MB se badi hai; Smart Equal-Split use kiya gaya hai.', true);
+        buildSmartFallbackTopics();
+        return true;
+      }
+
+      aiAnalyzeBtn.disabled = true;
+      oneClickBtn.disabled = true;
+      aiAnalyzeBtn.textContent = '⏳ AI Sun & Dekh Raha Hai...';
+      aiStatusText.textContent = 'Gemini AI audio ke har topic aur har clip ki image match kar raha hai...';
+
+      try {
+        const audioB64 = await fileToBase64(voiceFile);
+        const audioMime = normalizeAudioMime(voiceFile);
+
+        const parts = [
+          { inlineData: { mimeType: audioMime, data: audioB64 } }
+        ];
+
+        const clipMeta = [];
+        clips.forEach((c, idx) => {
+          clipMeta.push({ id: c.id, filename: c.name, durationSec: Number(c.duration.toFixed(1)) });
+          if (c.thumbBase64) {
+            parts.push({ text: `Visual preview of clip id="${c.id}" (${c.name}):` });
+            parts.push({ inlineData: { mimeType: 'image/jpeg', data: c.thumbBase64 } });
+          }
+        });
+
+        const prompt = `You are an expert video editor.
+1. Listen carefully to the voiceover audio (total duration: ${voiceDuration.toFixed(1)} seconds).
+2. Segment the ENTIRE audio from 0.0 to ${voiceDuration.toFixed(1)} into chronological topics/sections (for example: Intro, Topic 1 / Animal 1, Topic 2 / Animal 2, ..., Outro) with exact start and end timestamps in seconds. Make sure there are NO gaps and end of one topic equals start of the next.
+3. Look at each uploaded clip's visual preview image (and filename) above:
+${JSON.stringify(clipMeta)}
+4. Assign the BEST matching clip ID(s) to each topic based on what the narrator is actually talking about in that section! For example, if the narrator talks about a crocodile from 24s to 58s, assign the clip whose visual shows a crocodile. If multiple clips match one topic, include all their IDs in clipIds.
+
+Return ONLY valid JSON (no markdown fences) in this exact format:
+{
+  "topics": [
+    { "title": "Intro", "start": 0, "end": 24.0, "clipIds": ["c_xxx"] }
+  ]
+}`;
+        parts.push({ text: prompt });
+
+        const model = modelSelect.value || 'gemini-3.8-flash';
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({ contents: [{ parts }] })
+        });
+
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data?.error?.message || 'Gemini API error');
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = rawText.replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(cleaned);
+
+        if (Array.isArray(parsed.topics) && parsed.topics.length) {
+          topics = parsed.topics.map((t, i) => ({
+            id: 'ai_' + i,
+            title: String(t.title || `Topic ${i + 1}`),
+            start: Math.max(0, Number(t.start) || 0),
+            end: Math.min(voiceDuration, Number(t.end) || voiceDuration),
+            clipIds: Array.isArray(t.clipIds) && t.clipIds.length ? t.clipIds : [clips[i % clips.length].id]
+          }));
+          renderTimelineTab();
+          aiStatusText.textContent = `✅ AI ne ${topics.length} topics aur clips match kar diye!`;
+          return true;
+        } else {
+          throw new Error('AI response parse nahi hua');
+        }
+      } catch (err) {
+        aiStatusText.textContent = `Error: ${err.message}`;
+        showToast(`AI error: ${err.message}`, true);
+        return false;
+      } finally {
+        aiAnalyzeBtn.disabled = false;
+        oneClickBtn.disabled = false;
+        aiAnalyzeBtn.textContent = '🤖 Sirf AI Match Karein';
+      }
+    }
+
+    aiAnalyzeBtn.addEventListener('click', async () => {
+      const ok = await runAiMatching();
+      if (ok) showToast(`AI ne ${topics.length} topics detect karke clips match kar di hain! Preview ya Create Final Video dabayein.`);
+    });
+
+    oneClickBtn.addEventListener('click', async () => {
+      try { setupAudioGraph(); } catch (_) {}
+      const ok = await runAiMatching();
+      if (ok) startPlayback(true);
+    });
+
+    function renderTimelineTab() {
+      inlineMatchSummary.innerHTML = '';
+      if (!topics.length) {
+        inlineMatchSummary.classList.add('hidden');
+        timelineList.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">Abhi timeline khali hai.</p>';
+        return;
+      }
+
+      inlineMatchSummary.classList.remove('hidden');
+      timelineList.innerHTML = '';
+      topics.forEach((t) => {
+        const dur = Math.max(0.5, t.end - t.start);
+        const matchedNames = t.clipIds
+          .map((id) => clips.find((c) => c.id === id)?.name)
+          .filter(Boolean)
+          .join(', ') || 'Auto';
+
+        const mini = document.createElement('div');
+        mini.className = 'flex items-center justify-between gap-2 bg-slate-900/70 rounded-lg px-2.5 py-1.5';
+        mini.innerHTML = `
+          <span class="text-slate-200 truncate"><strong class="text-indigo-300">${fmtTime(t.start)}–${fmtTime(t.end)}</strong> ${t.title}</span>
+          <span class="text-emerald-400 truncate max-w-[140px]">${matchedNames}</span>
+        `;
+        inlineMatchSummary.appendChild(mini);
+
+        const optionsHtml = clips.map((c) => {
+          const sel = t.clipIds.includes(c.id) ? 'selected' : '';
+          return `<option value="${c.id}" ${sel}>${c.name} (${c.duration.toFixed(1)}s)</option>`;
+        }).join('');
+
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-slate-900/90 border border-slate-800 p-3 flex flex-wrap items-center justify-between gap-2 text-xs';
+        card.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-1 rounded bg-indigo-950 text-indigo-300 font-mono">${fmtTime(t.start)} → ${fmtTime(t.end)}</span>
+            <span class="font-bold text-white">${t.title}</span>
+            <span class="text-emerald-400">(${dur.toFixed(0)}s)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select data-tid="${t.id}" class="tl-clip-sel bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-slate-200 max-w-[180px]">
+              ${optionsHtml}
+            </select>
+            <button data-del-topic="${t.id}" class="text-rose-400 hover:text-rose-300 px-1.5">🗑</button>
+          </div>
+        `;
+        timelineList.appendChild(card);
+      });
+    }
+
+    timelineList.addEventListener('change', (e) => {
+      if (!e.target.classList.contains('tl-clip-sel')) return;
+      const t = topics.find((x) => x.id === e.target.dataset.tid);
+      if (t) t.clipIds = [e.target.value];
+    });
+
+    timelineList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || !btn.dataset.delTopic) return;
+      topics = topics.filter((t) => t.id !== btn.dataset.delTopic);
+      renderTimelineTab();
+    });
+
+    addManualTopicBtn.addEventListener('click', () => {
+      const lastEnd = topics.length ? topics[topics.length - 1].end : 0;
+      const end = voiceDuration ? Math.min(voiceDuration, lastEnd + 30) : lastEnd + 30;
+      topics.push({
+        id: 'm_' + Date.now(),
+        title: `Topic ${topics.length + 1}`,
+        start: lastEnd,
+        end,
+        clipIds: clips.length ? [clips[0].id] : []
+      });
+      renderTimelineTab();
+    });
+
+    function buildRenderSegments() {
+      if (!topics.length) buildSmartFallbackTopics();
+      const segments = [];
+      const cutMode = cutSpeedSelect.value;
+
+      topics.forEach((topic) => {
+        const matched = topic.clipIds
+          .map((id) => clips.find((c) => c.id === id))
+          .filter(Boolean);
+        const pool = matched.length ? matched : clips;
+        if (!pool.length) return;
+
+        const topicDur = Math.max(0.5, topic.end - topic.start);
+        const segDur = cutMode === 'auto'
+          ? (pool.length === 1 && pool[0].type === 'video'
+              ? Math.min(topicDur, Math.max(4, pool[0].duration))
+              : Math.max(3, topicDur / pool.length))
+          : Number(cutMode);
+
+        let t = topic.start;
+        let idx = 0;
+        while (t < topic.end - 0.05) {
+          const clip = pool[idx % pool.length];
+          const len = Math.min(segDur, topic.end - t);
+          segments.push({ topicTitle: topic.title, clip, start: t, end: t + len, dur: len });
+          t += len;
+          idx++;
+        }
+      });
+      return segments;
+    }
+
+    function drawCover(source, w, h, zoomFactor) {
+      const sw = source.videoWidth || source.naturalWidth || w;
+      const sh = source.videoHeight || source.naturalHeight || h;
+      if (!sw || !sh) return;
+      const scale = Math.max(w / sw, h / sh) * zoomFactor;
+      const dw = sw * scale;
+      const dh = sh * scale;
+      ctx.drawImage(source, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+
+    function setupAudioGraph() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!destNode) destNode = audioCtx.createMediaStreamDestination();
+
+      if (!voiceSourceNode && voiceAudio) {
+        voiceSourceNode = audioCtx.createMediaElementSource(voiceAudio);
+        voiceSourceNode.connect(audioCtx.destination);
+        voiceSourceNode.connect(destNode);
+      }
+      if (bgmAudio && !bgmSourceNode) {
+        bgmSourceNode = audioCtx.createMediaElementSource(bgmAudio);
+        bgmGainNode = audioCtx.createGain();
+        bgmGainNode.gain.value = Number(bgmVol.value) / 100;
+        bgmSourceNode.connect(bgmGainNode);
+        bgmGainNode.connect(audioCtx.destination);
+        bgmGainNode.connect(destNode);
+      }
+    }
+
+    async function startPlayback(recordMode) {
+      if (isRunning) return;
+      if (!voiceAudio || !voiceDuration) {
+        showToast('Pehle Step 1 mein apna Voiceover Audio daalein.', true);
+        return;
+      }
+      if (!clips.length) {
+        showToast('Pehle Step 2 mein Video Clips / Photos daalein.', true);
+        return;
+      }
+
+      isRunning = true;
+      isRecording = recordMode;
+      downloadBox.classList.add('hidden');
+      previewBtn.disabled = true;
+      renderBtn.disabled = true;
+      stopBtn.classList.remove('hidden');
+
+      try {
+        if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+      } catch (_) {}
+
+      setupAudioGraph();
+      const segments = buildRenderSegments();
+      let activeSegIndex = -1;
+
+      if (recordMode) {
+        recordedChunks = [];
+        const canvasStream = previewCanvas.captureStream(30);
+        const combined = new MediaStream([
+          ...canvasStream.getVideoTracks(),
+          ...destNode.stream.getAudioTracks()
+        ]);
+        const mimeTypes = [
+          'video/mp4;codecs=avc1,mp4a.40.2',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm'
+        ];
+        const chosenMime = mimeTypes.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+        mediaRecorder = new MediaRecorder(combined, chosenMime ? { mimeType: chosenMime, videoBitsPerSecond: 2500000 } : undefined);
+        mediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data); };
+        mediaRecorder.onstop = () => {
+          const type = chosenMime.includes('mp4') ? 'video/mp4' : 'video/webm';
+          const ext = type === 'video/mp4' ? 'mp4' : 'webm';
+          const blob = new Blob(recordedChunks, { type });
+          const url = URL.createObjectURL(blob);
+          resultVideo.src = url;
+          downloadLink.href = url;
+          downloadLink.download = `Apex_AI_Video.${ext}`;
+          downloadBox.classList.remove('hidden');
+
+          renderCount++;
+          dashCount.textContent = String(renderCount);
+          try { localStorage.setItem('apex_render_count', String(renderCount)); } catch (_) {}
+          const item = document.createElement('p');
+          item.className = 'text-emerald-300';
+          item.textContent = `✓ Video #${renderCount} (${fmtTime(voiceDuration)}) — ${topics.length} Topics`;
+          if (dashHistory.children.length === 1 && dashHistory.textContent.includes('Abhi tak')) dashHistory.innerHTML = '';
+          dashHistory.prepend(item);
+
+          showToast('Video taiyar hai! Neeche Download button dabayein.');
+        };
+        mediaRecorder.start(500);
+      }
+
+      voiceAudio.currentTime = 0;
+      try {
+        await voiceAudio.play();
+      } catch (playErr) {
+        stopPlayback();
+        showToast('Browser ne auto-play roka: ab seedha "Create Final Video" button dabayein!', true);
+        return;
+      }
+      if (bgmAudio) {
+        bgmAudio.currentTime = 0;
+        bgmAudio.play().catch(() => {});
+      }
+
+      let lastDrawTime = 0;
+      function renderLoop(ts) {
+        if (!isRunning) return;
+        if (ts - lastDrawTime < 33) {
+          animFrameId = requestAnimationFrame(renderLoop);
+          return;
+        }
+        lastDrawTime = ts;
+        const now = voiceAudio.currentTime;
+        const pct = Math.min(100, (now / voiceDuration) * 100);
+        progressBar.style.width = pct.toFixed(1) + '%';
+        timelineCounter.textContent = `${fmtTime(now)} / ${fmtTime(voiceDuration)}`;
+        renderInfo.textContent = isRecording
+          ? `AI Video bana raha hai... ${pct.toFixed(0)}% (Screen khuli rakhein)`
+          : `Preview playing... ${pct.toFixed(0)}%`;
+
+        let segIdx = segments.findIndex((s) => now >= s.start && now < s.end);
+        if (segIdx === -1) segIdx = segments.length - 1;
+        const seg = segments[segIdx];
+
+        if (seg && segIdx !== activeSegIndex) {
+          if (activeSegIndex !== -1 && segments[activeSegIndex].clip.type === 'video') {
+            segments[activeSegIndex].clip.el.pause();
+          }
+          activeSegIndex = segIdx;
+          activeTopicBadge.textContent = seg.topicTitle;
+          activeClipBadge.textContent = seg.clip.name;
+          if (seg.clip.type === 'video') {
+            seg.clip.el.currentTime = 0;
+            seg.clip.el.play().catch(() => {});
+          }
+        }
+
+        const w = previewCanvas.width;
+        const h = previewCanvas.height;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, w, h);
+
+        if (seg) {
+          const segProgress = Math.max(0, Math.min(1, (now - seg.start) / seg.dur));
+          const zoom = zoomToggle.checked ? 1 + segProgress * 0.08 : 1;
+          drawCover(seg.clip.el, w, h, zoom);
+
+          if (fadeToggle.checked) {
+            const fadeW = 0.35;
+            const elapsed = now - seg.start;
+            const remaining = seg.end - now;
+            let alpha = 0;
+            if (elapsed < fadeW) alpha = 1 - elapsed / fadeW;
+            else if (remaining < fadeW) alpha = 1 - remaining / fadeW;
+            if (alpha > 0) {
+              ctx.fillStyle = `rgba(0,0,0,${(alpha * 0.85).toFixed(2)})`;
+              ctx.fillRect(0, 0, w, h);
+            }
+          }
+        }
+
+        if (vignetteToggle.checked) {
+          const grad = ctx.createRadialGradient(w / 2, h / 2, w * 0.25, w / 2, h / 2, w * 0.72);
+          grad.addColorStop(0, 'rgba(0,0,0,0)');
+          grad.addColorStop(1, 'rgba(0,0,0,0.55)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        const wm = watermarkInput.value.trim();
+        if (wm) {
+          ctx.font = `600 ${Math.round(w * 0.02)}px Inter, sans-serif`;
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.textAlign = 'right';
+          ctx.fillText(wm, w - 28, h - 24);
+        }
+
+        if (voiceAudio.ended || now >= voiceDuration) {
+          stopPlayback();
+          return;
+        }
+        animFrameId = requestAnimationFrame(renderLoop);
+      }
+
+      animFrameId = requestAnimationFrame(renderLoop);
+    }
+
+    function stopPlayback() {
+      if (!isRunning) return;
+      isRunning = false;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (voiceAudio) voiceAudio.pause();
+      if (bgmAudio) bgmAudio.pause();
+      clips.forEach((c) => { if (c.type === 'video') c.el.pause(); });
+
+      if (isRecording && mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      isRecording = false;
+      try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (_) {}
+
+      previewBtn.disabled = false;
+      renderBtn.disabled = false;
+      stopBtn.classList.add('hidden');
+    }
+
+    previewBtn.addEventListener('click', () => startPlayback(false));
+    renderBtn.addEventListener('click', () => startPlayback(true));
+    stopBtn.addEventListener('click', stopPlayback);
+
+    loadSettings();
+    drawIdleCanvas();
+  </script>
+</body>
+</html>
